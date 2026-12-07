@@ -29,7 +29,7 @@ mod JonathanStarup.Test.TestListSet {
     /////////////////////////////////////////////////////////////////////////////
     @Test
     def collect01(): Unit \ Assert = region rc {
-        Assert.assertEq(expected = ListSet.empty(), Collectable.collect((Iterator.empty(rc): Iterator[Int32, rc, rc])))
+        Assert.assertEq(expected = ListSet.empty(), Collectable.collect((Iterator.empty(rc): Iterator[Int32, { Read[rc], Write[rc] }, rc])))
     }
 
     @Test
