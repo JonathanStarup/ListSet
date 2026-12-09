@@ -27,7 +27,7 @@ mod JonathanStarup.Test.Property.ListSetGenerator {
             fromLengthIterator(local, length) |> collect
         }
 
-    def fromLengthIterator(rc: Region[r], length: Int32): Iterator[Int32, r + Random, r] \ r =
+    def fromLengthIterator(rc: Region[r], length: Int32): Iterator[Int32, { Read[r], Write[r], Random }, r] \ Write[r] =
         use Ref.{fresh, get, transform};
         let runningLength = fresh(rc, length);
         Iterator.unfoldWithIter(rc, () -> {
@@ -45,7 +45,7 @@ mod JonathanStarup.Test.Property.ListSetGenerator {
     ///
     pub def randomIterator(
         rc: Region[r], amount: Int32
-    ): Iterator[c, r + Random + aef, r] \ r
+    ): Iterator[c, { Read[r], Write[r], Random, aef }, r] \ { Read[r], Write[r] }
     with Collectable[c] where Collectable.Elm[c] ~ Int32, Collectable.Aef[c] ~ aef = {
         use Ref.{fresh, get, transform};
         let runningAmount = fresh(rc, amount);

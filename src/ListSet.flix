@@ -84,7 +84,7 @@ instance CommutativeSemiGroup[ListSet[t]] with Eq[t]
 instance Collectable[ListSet[t]] with Eq[t] {
     type Elm = t
     type Aef = {}
-    pub def collect(iter: Iterator[t, ef, r]): ListSet[t] \ ef + r =
+    pub def collect(iter: Iterator[t, ef, r]): ListSet[t] \ { ef, Read[r], Write[r] } =
         ListSet.collect(iter)
 }
 
@@ -231,7 +231,7 @@ mod ListSet {
     }
 
     /// Returns a set of the elements of `iter`.
-    pub def collect(iter: Iterator[t, ef, r]): ListSet[t] \ ef + r with Eq[t] =
+    pub def collect(iter: Iterator[t, ef, r]): ListSet[t] \ { ef, Read[r], Write[r] } with Eq[t] =
         (Nil, iter) ||>
             Iterator.foldLeft(s -> elm -> listInsert(elm, s)) |>
             ListSet
